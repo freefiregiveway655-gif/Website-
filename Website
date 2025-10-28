@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Number Info</title>
+  <style>
+    body {
+      background-color: #121212;
+      color: #ffffff;
+      font-family: Arial, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 50px 20px;
+      min-height: 100vh;
+    }
+
+    h1 {
+      margin-bottom: 30px;
+      text-align: center;
+    }
+
+    .input-container {
+      display: flex;
+      width: 100%;
+      max-width: 400px;
+      margin-bottom: 20px;
+    }
+
+    input[type="text"] {
+      flex: 1;
+      padding: 12px 15px;
+      border-radius: 8px 0 0 8px;
+      border: none;
+      font-size: 16px;
+      outline: none;
+    }
+
+    button {
+      padding: 12px 20px;
+      background-color: #1e88e5;
+      border: none;
+      border-radius: 0 8px 8px 0;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background-color: #1565c0;
+    }
+
+    #output {
+      width: 100%;
+      max-width: 600px;
+      max-height: 400px;
+      overflow-y: auto;
+      background-color: #1e1e1e;
+      padding: 20px;
+      border-radius: 8px;
+      white-space: pre-wrap;
+      box-shadow: 0 0 10px rgba(0,0,0,0.5);
+    }
+
+    .dev-note {
+      margin-top: 15px;
+      font-size: 15px;
+      text-align: center;
+    }
+
+    .dev-note a {
+      color: #1e88e5;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .dev-note a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Number Info</h1>
+
+  <div class="input-container">
+    <input type="text" id="numberInput" placeholder="Enter Number">
+    <button id="searchBtn">Search</button>
+  </div>
+
+  <div id="output">Results will appear here...</div>
+  
+  <div class="dev-note">
+    Dev :- <a href="https://t.me/WHITExTRUSTED" target="_blank">@WHITExTRUSTED</a>
+  </div>
+
+  <script>
+    const searchBtn = document.getElementById('searchBtn');
+    const numberInput = document.getElementById('numberInput');
+    const output = document.getElementById('output');
+
+    // Function to clean unwanted data
+    function cleanData(obj) {
+      if (typeof obj === 'string') {
+        return obj
+          .replace(/@\S+/g, '') // remove @usernames
+          .replace(/credit/gi, '') // remove "credit"
+          .replace(/dev/gi, '');   // remove "dev"
+      } else if (Array.isArray(obj)) {
+        return obj.map(cleanData);
+      } else if (typeof obj === 'object' && obj !== null) {
+        const newObj = {};
+        for (const key in obj) {
+          if (/credit/i.test(key) || /dev/i.test(key)) continue; // skip keys with "credit" or "dev"
+          newObj[key] = cleanData(obj[key]);
+        }
+        return newObj;
+      } else {
+        return obj;
+      }
+    }
+
+    searchBtn.addEventListener('click', async () => {
+      const number = numberInput.value.trim();
+      if (!number) {
+        output.textContent = 'Please enter a number.';
+        return;
+      }
+
+      output.textContent = 'Fetching data...';
+
+      try {
+        const apiUrl = https://demon.taitanx.workers.dev/?mobile=${encodeURIComponent(number)};
+        const response = await fetch(apiUrl);
+        if (!response.ok) throw new Error('API Error');
+
+        let data = await response.json();
+        data = cleanData(data);
+
+        output.textContent = JSON.stringify(data, null, 2);
+      } catch (err) {
+        output.textContent = 'Error fetching data: ' + err.message;
+      }
+    });
+  </script>
+
+</body>
+</html>￼Enter<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Number Info</title>
+  <style>
+    body {
+      background-color: #121212;
+      color: #ffffff;
+      font-family: Arial, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 50px 20px;
+      min-height: 100vh;
+    }
+1 {
+      margin-bottom: 30px;
+      text-align: center;
+    }
+
+    .input-container {
+      display: flex;
+      width: 100%;
+      max-width: 400px;
+      margin-bottom: 20px;
+    }
+
+    input[type="text"] {
+      flex: 1;
+      padding: 12px 15px;
+      border-radius: 8px 0 0 8px;
+      border: none;
+      font-size: 16px;
+      outline: none;
+    }
+
+    button {
+      padding: 12px 20px;
+      background-color: #1e88e5;
+      border: none;
+      border-radius: 0 8px 8px 0;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background-color: #1565c0;
+    }
+
+    #output {
+      width: 100%;
+      max-width: 600px;
+      max-height: 400px;
+      overflow-y: auto;
+      background-color: #1e1e1e;
+      padding: 20px;
+      border-radius: 8px;
+      white-space: pre-wrap;
+      box-shadow: 0 0 10px rgba(0,0,0,0.5);
+    }
+
+    .dev-note {
+      margin-top: 15px;
+      font-size: 15px;
+      text-align: center;
+    }
+
+    .dev-note a {
+      color: #1e88e5;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .dev-note a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
